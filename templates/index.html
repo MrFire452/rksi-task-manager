@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Дела на каждый день</h1>
+    <p>Записывайте задачи, расставляйте приоритеты и следите за сроками в одном списке.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="/users/register/">Создать список</a>
+      <a class="btn btn-outline-light" href="/users/login/">Войти</a>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 240 190" aria-hidden="true">
+  <g fill="white" opacity=".14"><circle cx="120" cy="95" r="92"/><circle cx="24" cy="37" r="7"/><circle cx="214" cy="142" r="11"/></g>
+  <rect x="57" y="25" width="132" height="152" rx="14" fill="white" opacity=".34" transform="rotate(13 123 101)"/>
+  <g transform="rotate(-8 117 95)">
+    <rect x="48" y="15" width="136" height="154" rx="14" fill="white"/>
+    <path d="M70 42h64" stroke="var(--main)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M93 74h65M93 104h51M93 134h64" stroke="var(--main)" opacity=".27" stroke-width="7" stroke-linecap="round"/>
+    <path d="M66 74l5 5 10-12M66 104l5 5 10-12M66 134h11" stroke="var(--main)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <circle cx="179" cy="137" r="29" fill="var(--soft)"/>
+  <g transform="translate(163 121) scale(1.35)" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10M8 11l4 4L22 4"/></g>
+</svg>
+</section>
+<div class="grid">
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V3q4-2 8 0t7 0v11q-3 2-7 0t-8 0"/></svg></span><h2>Приоритеты</h2><p>Важные задачи поднимаются в начало списка.</p></article>
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15h2"/></svg></span><h2>Сроки</h2><p>Выбирайте дату и время. Просроченные дела сразу видны.</p></article>
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10M8 11l4 4L22 4"/></svg></span><h2>Выполненные дела</h2><p>Отмечайте готовые задачи и при необходимости возвращайте их в работу.</p></article>
+</div>
+{% endblock %}

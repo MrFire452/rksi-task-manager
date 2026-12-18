@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<div class="bar my-4"><h1>Мои задачи</h1><a class="btn btn-primary" href="/tasks/new/">+ Новая задача</a></div>
+<nav class="filters mb-3" aria-label="Состояние задачи">
+  {% for key, name in filters.items %}
+    <a href="?status={{ key }}"{% if status == key %} class="selected" aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+{% for task in items %}
+  {% include 'task.html' %}
+{% empty %}
+  <div class="card empty">{% if status == 'all' %}Пока нет задач. Добавьте первую задачу.{% else %}Таких задач пока нет.{% endif %}</div>
+{% endfor %}
+{% endblock %}

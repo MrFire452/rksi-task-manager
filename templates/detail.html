@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<div class="reading">
+  <a href="/tasks/">← Все задачи</a>
+  {% include 'task.html' with full=True %}
+</div>
+{% endblock %}

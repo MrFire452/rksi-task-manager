@@ -1,0 +1,24 @@
+<article class="card my-3 {% if task.completed %}done{% elif task.overdue %}late{% endif %}">
+  <div class="bar mb-2">
+    {% if full %}<h1>{{ task.title }}</h1>
+    {% else %}<h2 class="mb-0"><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></h2>{% endif %}
+    <span class="label {{ task.priority }}">{{ task.get_priority_display }} приоритет</span>
+  </div>
+  {% if task.description %}
+    <p class="copy">{% if full %}{{ task.description }}{% else %}{{ task.description|truncatechars:160 }}{% endif %}</p>
+  {% endif %}
+  <div class="actions meta mb-3">
+    {% if task.completed %}<strong>✓ Выполнена</strong>
+    {% elif task.overdue %}<strong class="text-danger">Просрочена</strong>
+    {% else %}<strong>В работе</strong>{% endif %}
+    <span>{% if task.due_date %}До {{ task.due_date|date:"j E Y, H:i" }}{% else %}Без срока{% endif %}</span>
+  </div>
+  <div class="actions">
+    <form class="mr-auto" method="post" action="{% url 'tasks:toggle' task.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-outline-secondary">{% if task.completed %}Вернуть в работу{% else %}Выполнить{% endif %}</button>
+    </form>
+    <a href="{% url 'tasks:edit' task.pk %}">Изменить</a>
+    <a class="text-danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+  </div>
+</article>
